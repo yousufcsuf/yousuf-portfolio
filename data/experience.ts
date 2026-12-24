@@ -25,8 +25,8 @@ export const experience: readonly ExperienceGroup[] = [
       {
         title: "Graduate Research Assistant",
         team: "AI/ML & Software Engineering Research",
-        start: { label: "Aug 2024", dateTime: "2024-08" },
-        end: { label: "May 2026", dateTime: "2026-05" },
+        start: { label: "Feb 2025", dateTime: "2025-02" },
+        end: { label: "Sep 2025", dateTime: "2025-09" },
         location: "Fullerton, CA",
         highlights: [
           "Built a Python RAG pipeline to reduce weakly grounded mentor responses by chunking mentor content, generating embeddings, retrieving relevant passages, and grounding LLM prompts in source material.",
@@ -43,7 +43,7 @@ export const experience: readonly ExperienceGroup[] = [
     initials: "EC",
     roles: [
       {
-        title: "Software Engineer",
+        title: "Salesforce Consultant / Developer",
         employer: "Eagle Creek / Eviden",
         start: { label: "Jan 2023", dateTime: "2023-01" },
         end: { label: "Jun 2024", dateTime: "2024-06" },
@@ -55,7 +55,7 @@ export const experience: readonly ExperienceGroup[] = [
         ],
       },
       {
-        title: "Junior Software Engineer",
+        title: "Junior Salesforce Developer",
         employer: "Eagle Creek",
         start: { label: "Dec 2021", dateTime: "2021-12" },
         end: { label: "Dec 2022", dateTime: "2022-12" },

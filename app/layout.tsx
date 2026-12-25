@@ -1,47 +1,36 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
-import "lenis/dist/lenis.css";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
-import { ScrollExperience } from "@/components/scroll-experience";
+import { SiteHeader } from "@/components/site-header";
+import { profile } from "@/data/profile";
 
-const bodyFont = localFont({
-  src: "./fonts/gt.woff",
-  variable: "--font-body-face",
-  weight: "400",
-  style: "normal",
-  display: "swap",
-});
+const display = Cormorant_Garamond({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-display-face", display: "swap" });
+const body = Jost({ subsets: ["latin"], variable: "--font-body-face", display: "swap" });
 
-const displayFont = localFont({
-  src: "./fonts/acorn.woff",
-  variable: "--font-display-face",
-  weight: "700",
-  style: "normal",
-  display: "swap",
-});
+const title = "Yousuf Borna | AI Engineer";
+const description = "AI engineer in San Diego. I engineer RAG pipelines, LLM tool-calling workflows, and backend services, evaluated for hallucinations and regressions.";
 
-export const metadata: Metadata = {
-  title: "Yousuf — Software & AI Engineer",
-  description:
-    "I build reliable software, intelligent applications, and thoughtful digital experiences. Explore Yousuf’s selected work.",
-};
+export const metadata: Metadata = { title, description, openGraph: { title, description, type: "website" } };
+
+// Runs before the first paint, so night visitors never see a flash of day.
+// A saved choice wins. Otherwise the page follows the visitor's device.
+const themeScript = `(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${bodyFont.variable} ${displayFont.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <div className="ambient-background" aria-hidden="true" />
-        <ScrollExperience />
+    <html lang="en" data-theme="light" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+      <body>
         <a href="#main" className="skip-link">Skip to content</a>
-        <Navbar />
+        <SiteHeader />
         {children}
-        <Footer />
+        <footer className="site-footer">
+          <div className="wrap footer-top">
+            <p>AI engineer building features people can test and trust.</p>
+            <ul><li><a href={profile.linkedin}>LinkedIn</a></li><li><a href={profile.github}>GitHub</a></li>{profile.resume && <li><a href={profile.resume} download>Résumé</a></li>}</ul>
+          </div>
+          <div className="wrap footer-end label"><p>San Diego, CA</p><a href="#main">Back to top ↑</a></div>
+        </footer>
       </body>
     </html>
   );

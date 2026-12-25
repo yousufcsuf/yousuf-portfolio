@@ -27,7 +27,8 @@ Yousuf is an elegant AI Engineer portfolio built with Next.js App Router, React,
 
 ## Design
 
-- Aim for premium editorial minimalism with generous whitespace and a clear typographic hierarchy.
-- Use porcelain-white backgrounds, graphite typography, and muted cobalt and champagne accents; maintain readable contrast.
+- One page with a day and a night theme. Day: vermilion page with white sheets. Night: near-black page with warm dark sheets. Colors switch through the variables on `body`, `.sheet` and `[data-theme="dark"]`, so never hard-code a text color.
+- Cormorant Garamond for headings with italic accents, Jost for everything else, hairline rules, small tracked capitals and generous space. `components/silk.tsx` draws the moving silk behind the hero and contact sections.
+- Styles live in `app/globals.css`. Page text and facts live in `data/`.
 - Keep animations sophisticated, restrained, and purposeful.
 - Avoid generic dashboard or SaaS template styling.

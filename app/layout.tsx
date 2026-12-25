@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="site-footer">
           <div className="wrap footer-top">
             <p>AI engineer building features people can test and trust.</p>
-            <ul><li><a href={profile.linkedin}>LinkedIn</a></li><li><a href={profile.github}>GitHub</a></li>{profile.resume && <li><a href={profile.resume} download>Résumé</a></li>}</ul>
+            <ul><li><a href={profile.linkedin}>LinkedIn</a></li><li><a href={profile.github}>GitHub</a></li>{profile.resume && <li><a href={profile.resume} target="_blank" rel="noopener">Résumé</a></li>}</ul>
           </div>
           <div className="wrap footer-end label"><p>San Diego, CA</p><a href="#main">Back to top ↑</a></div>
         </footer>

@@ -72,6 +72,8 @@ body {
 
   .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 28px; border-radius: 999px; border: 1px solid var(--button-bg); background: var(--button-bg); color: var(--button-fg); font-size: 1rem; letter-spacing: 0.03em; white-space: nowrap; transition: background 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease); }
   a.button:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
+  /* Phones open the résumé, because a silent download is easy to miss there. */
+  .button.phone-only { display: none; }
   .button-outline { background: transparent; color: var(--accent); border-color: var(--accent); }
   a.button-outline:hover { background: var(--button-bg); color: var(--button-fg); border-color: var(--button-bg); }
   .button-soon { background: transparent; color: var(--soft); border: 1px dashed var(--rule); }
@@ -316,6 +318,11 @@ body {
   .site-header-row { column-gap: 8px; }
   .brand { font-size: 1.5rem; }
   .header-actions { gap: 2px; }
+  .button.phone-only { display: inline-flex; }
+  .button.wide-only { display: none; }
+  .hero { justify-content: flex-start; padding-top: 132px; }
+  .hero-foot .actions { order: -1; gap: 10px; }
+  .hero-foot .button { padding: 0 20px; }
   .header-actions .button { padding: 0 16px; font-size: 0.9375rem; }
   .line:nth-child(n) { display: inline; padding-left: 0; }
   .parts, .decisions, .measures, .skill-rows > div { grid-template-columns: 1fr; }

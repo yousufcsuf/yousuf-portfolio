@@ -24,7 +24,7 @@ export default function Home() {
           ))}</h1>
           <div className="hero-foot">
             <p>I engineer RAG pipelines, LLM tool-calling workflows, and the backend services behind them. I evaluate against golden test cases to catch hallucinations and semantic regressions, and I measure latency and token use. Open to AI engineer, forward deployed, full-stack, and backend roles.</p>
-            <p className="actions"><a href="#projects" className="button">See my projects</a>{profile.resume && <a href={profile.resume} download className="button button-outline">Download résumé</a>}</p>
+            <p className="actions"><a href="#projects" className="button">See my projects</a>{profile.resume && <><a href={profile.resume} download className="button button-outline wide-only">Download résumé</a><a href={profile.resume} target="_blank" rel="noopener" className="button button-outline phone-only">View résumé</a></>}</p>
           </div>
         </div>
       </section>

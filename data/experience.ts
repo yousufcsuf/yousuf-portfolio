@@ -3,7 +3,7 @@ export type ExperienceRole = {
   team?: string;
   employer?: string;
   start: { label: string; dateTime: string };
-  end: { label: string; dateTime: string };
+  end: { label: string; dateTime?: string };
   location: string;
   highlights: readonly string[];
 };
@@ -15,8 +15,26 @@ export type ExperienceGroup = {
   roles: readonly ExperienceRole[];
 };
 
-// Dates and responsibilities supplied in Yousuf's résumé screenshots.
+// Dates and responsibilities match Yousuf's résumé (December 2026).
 export const experience: readonly ExperienceGroup[] = [
+  {
+    id: "saayam",
+    organization: "Saayam For All",
+    initials: "SFA",
+    roles: [
+      {
+        title: "Full-Stack Generative AI Engineer",
+        start: { label: "Nov 2026", dateTime: "2026-11" },
+        end: { label: "Present" },
+        location: "Remote, USA",
+        highlights: [
+          "Built a Python LLM evaluation framework with 32 golden test cases. The production prompt passed 90.6% and the control prompt 84.4%, and the tests exposed hallucinations, semantic regressions, and input-validation failures.",
+          "Engineered a Groq-powered tool-calling workflow that finds emergency services across 73 records. It rejected all six invalid and unsupported test inputs, and I measured response time and token use.",
+          "Diagnosed and resolved two integration failures in a local testing harness for an AWS Lambda-based AI backend, and added 12 automated regression tests, all passing.",
+        ],
+      },
+    ],
+  },
   {
     id: "csuf",
     organization: "California State University, Fullerton",
@@ -24,15 +42,14 @@ export const experience: readonly ExperienceGroup[] = [
     roles: [
       {
         title: "Graduate Research Assistant",
-        team: "AI/ML & Software Engineering Research",
-        start: { label: "Aug 2024", dateTime: "2024-08" },
-        end: { label: "May 2026", dateTime: "2026-05" },
+        team: "Software & AI Engineering",
+        start: { label: "Feb 2025", dateTime: "2025-02" },
+        end: { label: "Sep 2025", dateTime: "2025-09" },
         location: "Fullerton, CA",
         highlights: [
-          "Built a Python RAG pipeline to reduce weakly grounded mentor responses by chunking mentor content, generating embeddings, retrieving relevant passages, and grounding LLM prompts in source material.",
-          "Developed a vector-similarity recommendation workflow to improve mentor discovery by combining student profile attributes with semantic similarity, enabling more personalized ranking of mentors and resources based on interests and goals.",
-          "Evaluated text preprocessing, embeddings, retrieval logic, and multiple prompt/context combinations to improve the reliability of downstream AI features and identify stronger grounding strategies.",
-          "Integrated AI-enabled functionality with React/TypeScript applications and backend APIs, including structured event logging and AWS Lambda workflows, enabling the research team to capture user interactions and analyze engagement with recommendations and conversational features.",
+          "Built Python RAG and personalized mentor recommendation pipelines with document chunking, embeddings, and semantic search. Evaluated retrieval strategies and prompt context for grounded AI responses.",
+          "Developed full-stack AI features for MentorPal, an NSF-funded research project, using React, TypeScript, Node.js, and AWS Lambda, including a 20-minute guided learning workflow with telemetry on student engagement.",
+          "Secured the Canvas LMS integration through LTI 1.3 by validating JWTs against JWKS for student launches, and automated grade passback to the Canvas gradebook.",
         ],
       },
     ],
@@ -49,9 +66,9 @@ export const experience: readonly ExperienceGroup[] = [
         end: { label: "Jun 2024", dateTime: "2024-06" },
         location: "Vermillion, SD",
         highlights: [
-          "Developed enterprise applications and REST integrations using Apex, Lightning Web Components, SOQL, Salesforce Flows, and asynchronous processing.",
-          "Automated business workflows and data-processing operations, reducing repetitive manual data-entry activities by approximately 20%.",
-          "Supported performance optimization, testing, debugging, deployment, and production issue resolution with developers, architects, QA teams, and business stakeholders.",
+          "Built Java and Spring Boot microservices with REST APIs, request validation, and JPA/Hibernate persistence.",
+          "Investigated p95 and p99 API latency and failed background jobs using correlated logs and distributed traces. Isolated database bottlenecks and reproduced downstream timeouts.",
+          "Resolved API contract regressions with downstream teams and verified production releases with QA.",
         ],
       },
       {
@@ -61,7 +78,8 @@ export const experience: readonly ExperienceGroup[] = [
         end: { label: "Dec 2022", dateTime: "2022-12" },
         location: "Vermillion, SD",
         highlights: [
-          "Developed Salesforce functionality using Apex, SOQL, Lightning components, REST APIs, validation rules, and workflow automation while supporting testing, releases, maintenance, and issue resolution in Agile environments.",
+          "Developed Java REST endpoints with SQL-backed data access, reusable validation logic, and consistent error responses.",
+          "Wrote unit tests, investigated data-processing defects, and verified API compatibility with QA before releases.",
         ],
       },
     ],

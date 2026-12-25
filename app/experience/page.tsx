@@ -9,7 +9,7 @@ export default function Experience() {
     <main id="main" tabIndex={-1}>
       <PageHeading
         title="Experience."
-        description="AI research, software engineering, and Salesforce development. A little of the journey so far."
+        description="AI engineering, AI research, and backend software development. A little of the journey so far."
       />
       <ExperienceTimeline />
     </main>

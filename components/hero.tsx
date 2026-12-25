@@ -11,7 +11,7 @@ export function Hero() {
         <Star className="hero-spark hero-spark-left" />
       </div>
       <HeroInterests />
-      <div className="hero-actions"><a href="#work" className="button">Explore Work <span aria-hidden="true">↗</span></a><a href="/YousufAbdullahBorna_Resume.pdf" download="YousufAbdullahBorna_Resume.pdf" className="button button-outline resume-download"><span>Download Resume</span><span className="resume-download-arrow" aria-hidden="true">↓</span></a></div>
+      <div className="hero-actions"><a href="#work" className="button">Explore Work <span aria-hidden="true">↗</span></a><a href="/YousufAbdullahBorna,new.pdf" download="YousufAbdullahBorna_Resume.pdf" className="button button-outline resume-download"><span>Download Resume</span><span className="resume-download-arrow" aria-hidden="true">↓</span></a></div>
     </section>
   );
 }

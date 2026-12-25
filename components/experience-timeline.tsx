@@ -8,7 +8,7 @@ function Role({ role, headingId }: { role: ExperienceRole; headingId: string }) 
         <h3 id={headingId}>{role.title}</h3>
         {(role.team || role.employer) && <p className="career-team">{role.team ?? role.employer}</p>}
         <p className="career-meta">
-          <span><time dateTime={role.start.dateTime}>{role.start.label}</time><span aria-hidden="true"> — </span><span className="sr-only"> to </span><time dateTime={role.end.dateTime}>{role.end.label}</time></span>
+          <span><time dateTime={role.start.dateTime}>{role.start.label}</time><span aria-hidden="true"> — </span><span className="sr-only"> to </span>{role.end.dateTime ? <time dateTime={role.end.dateTime}>{role.end.label}</time> : role.end.label}</span>
           <span className="career-meta-dot" aria-hidden="true">·</span>
           <span>{role.location}</span>
         </p>

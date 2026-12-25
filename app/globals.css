@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 @property --project-edge-angle {
   syntax: "<angle>";
@@ -798,4 +798,16 @@
   .architecture-packet, .architecture-processing { display: none; }
   .interest-label, .interest-label::after { animation: none; }
   .interest-label { background: none; color: var(--foreground); }
+}
+
+/* The retained portrait composition uses the deployed cream, green, and champagne palette. */
+.about-page { padding-top: clamp(7rem, 10vw, 9rem); }
+.about-page .about-intro { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.about-page .about-intro > div:last-child { width: min(100% - var(--page-gutter) * 2, 64rem); margin-inline: auto; margin-top: clamp(3rem, 6vw, 6rem); }
+.about-page .about-subnav { margin: 0 auto 2rem; }
+.about-profile-card { position: relative; isolation: isolate; overflow: hidden; width: min(100% - var(--page-gutter) * 2, 76rem); margin-inline: auto; aspect-ratio: 1.6; container-type: inline-size; border: 0; border-radius: 0; background: transparent; color: var(--foreground); }
+.about-profile-card::before, .about-profile-card::after { content: none; }
+.about-profile-artwork { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+@media (max-width: 600px) {
+  .about-profile-card { aspect-ratio: 0.85; }
 }

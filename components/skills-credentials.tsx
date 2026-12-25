@@ -7,7 +7,7 @@ export function SkillsCredentials() {
     <SkillsMotion>
     <div className="skills-grid ai-tools-grid">{aiTools.map(({ name, purpose, detail }, index) => <article className="skill-group ai-tool" key={name}><div className="tool-editorial-meta"><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{name}</span></div><h3>{purpose}</h3><p className="ai-tool-description">{detail}</p></article>)}</div>
     <div className="credentials-heading"><p className="eyebrow">Continued learning</p><h3>Credentials.</h3></div>
-    <ul className="credential-list">{credentials.filter(({ issuer }) => issuer !== "Salesforce").map(({ name, issuer }) => <li key={name}><div><p>{issuer}</p><h4>{name}</h4></div></li>)}</ul>
+    <ul className="credential-list">{credentials.map(({ name, issuer }) => <li key={name}><div><p>{issuer}</p><h4>{name}</h4></div></li>)}</ul>
     </SkillsMotion>
   </section>;
 }

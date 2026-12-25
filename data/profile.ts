@@ -3,8 +3,8 @@ export const profile = {
   email: "yousufborna2626@gmail.com",
   linkedin: "https://linkedin.com/in/yousufborna",
   github: "https://github.com/yousufcsuf",
-  // Put "/YousufAbdullahBorna_Resume.pdf" here once that PDF has no phone number. Empty hides the résumé buttons.
-  resume: "",
+  // Keep the phone number out of this PDF. Set this to "" to hide the résumé buttons.
+  resume: "/YousufAbdullahBorna_Resume.pdf",
 } as const;
 
 /** The moving strip: technologies and AI techniques only, all from data/skills.ts. */
